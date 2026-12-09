@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olivia Brown | COMM 2301 Professional Portfolio</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvasBg: '#F8F9FB',
+            inkPrimary: '#0F172A',
+            indigoAccent: '#4F46E5',
+            indigoHover: '#4338CA',
+            magentaAccent: '#DB2777',
+            magentaLight: '#FDF2F8',
+            cardBorder: '#E2E8F0',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8F9FB;
+      color: #0F172A;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .page-section {
+      display: none;
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Print Optimization for Résumé */
+    @media print {
+      header, footer, .no-print, #project-modal {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      .page-section {
+        display: none !important;
+      }
+      #page-resume {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #resume-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigoAccent selection:text-white">
+
+  <!-- Hidden File Input for Live Headshot Upload -->
+  <input type="file" id="headshot-file-input" accept="image/*" class="hidden" onchange="handleHeadshotUpload(event)" />
+
+  <!-- ========================================================= -->
+  <!-- TOP STICKY NAVIGATION BAR (Wireframe Dot-Separated Style) -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cardBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Left Brand / Active Page Indicator -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <span class="font-heading font-extrabold text-indigoAccent text-base sm:text-lg tracking-wider uppercase group-hover:text-indigoHover transition-colors">
+            OLIVIA BROWN
+          </span>
+          <span class="hidden sm:inline-block text-slate-300">|</span>
+          <span id="header-active-label" class="hidden sm:inline-block text-xs font-bold uppercase tracking-widest text-slate-500">
+            HOME
+          </span>
+        </button>
+
+        <!-- Desktop Dot-Separated Navigation Links -->
+        <nav class="hidden md:flex items-center text-xs lg:text-sm font-bold tracking-wider uppercase" aria-label="Primary Navigation">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-2.5 py-1.5 rounded-lg transition-colors">
+            HOME
+          </button>
+          <span class="text-slate-300 select-none mx-1">&bull;</span>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-2.5 py-1.5 rounded-lg transition-colors">
+            ABOUT
+          </button>
+          <span class="text-slate-300 select-none mx-1">&bull;</span>
+          <button data-nav="portfolio" onclick="navigateTo('portfolio')" class="nav-link px-2.5 py-1.5 rounded-lg transition-colors">
+            PORTFOLIO
+          </button>
+          <span class="text-slate-300 select-none mx-1">&bull;</span>
+          <button data-nav="resume" onclick="navigateTo('resume')" class="nav-link px-2.5 py-1.5 rounded-lg transition-colors">
+            RÉSUMÉ
+          </button>
+          <span class="text-slate-300 select-none mx-1">&bull;</span>
+          <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link px-2.5 py-1.5 rounded-lg transition-colors">
+            CONTACT
+          </button>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <div class="md:hidden">
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="p-2.5 rounded-xl text-inkPrimary hover:bg-slate-100 focus:outline-none">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-cardBorder px-4 pt-2 pb-5 space-y-1 shadow-lg">
+      <button data-nav="home" onclick="navigateTo('home')" class="mobile-nav-link w-full text-left block px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider">
+        HOME
+      </button>
+      <button data-nav="about" onclick="navigateTo('about')" class="mobile-nav-link w-full text-left block px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider">
+        ABOUT
+      </button>
+      <button data-nav="portfolio" onclick="navigateTo('portfolio')" class="mobile-nav-link w-full text-left block px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider">
+        PORTFOLIO
+      </button>
+      <button data-nav="resume" onclick="navigateTo('resume')" class="mobile-nav-link w-full text-left block px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider">
+        RÉSUMÉ
+      </button>
+      <button data-nav="contact" onclick="navigateTo('contact')" class="mobile-nav-link w-full text-left block px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider">
+        CONTACT
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow">
+
+    <!-- ========================================================= -->
+    <!-- PAGE 01: HOME PAGE (Bento / 3-Column Wireframe Grid)      -->
+    <!-- ========================================================= -->
+    <section id="page-home" class="page-section active">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Subtle Wireframe Context Banner -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigoAccent text-xs font-bold tracking-wide uppercase">
+              COMM 2301 Capstone Portfolio
+            </span>
+            <span class="text-xs sm:text-sm text-slate-500 font-medium">
+              Communication &amp; Digital Media &bull; Garland / Dallas, TX
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="navigateTo('resume')" class="text-xs font-bold text-indigoAccent hover:text-indigoHover underline">
+              Quick View Résumé &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-COLUMN WIREFRAME BENTO GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+          <!-- LEFT COLUMN (4 cols): Stacked "ABOUT ME" & "CONTACT ME" Cards -->
+          <div class="lg:col-span-4 flex flex-col gap-6">
+            <!-- Top Left Card: ABOUT ME -->
+            <div class="bg-white rounded-2xl border border-cardBorder p-6 shadow-sm hover:border-indigo-300 transition-all flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h2 class="font-heading font-extrabold text-sm tracking-wider uppercase text-inkPrimary">
+                    ABOUT ME
+                  </h2>
+                  <span class="w-2 h-2 rounded-full bg-indigoAccent"></span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Hi, I’m <strong class="font-semibold text-inkPrimary">Olivia Brown</strong>—a Psychology student at UT Dallas and Early College graduate with an Associate of Arts in Creative Arts, combining strong communication and administrative support experience from Inwood National Bank.
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
+                <button onclick="navigateTo('about')" class="text-xs font-bold uppercase tracking-wider text-indigoAccent hover:text-indigoHover inline-flex items-center gap-1.5">
+                  <span>Full Bio &amp; Résumé</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                </button>
+                <span class="text-[11px] font-medium text-slate-400">COMM 2301</span>
+              </div>
+            </div>
+
+            <!-- Bottom Left Card: CONTACT ME -->
+            <div class="bg-white rounded-2xl border border-cardBorder p-6 shadow-sm hover:border-indigo-300 transition-all flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h2 class="font-heading font-extrabold text-sm tracking-wider uppercase text-inkPrimary">
+                    CONTACT ME
+                  </h2>
+                  <i class="fa-regular fa-paper-plane text-indigoAccent text-sm"></i>
+                </div>
+                <div class="space-y-1.5 text-sm">
+                  <p class="font-semibold text-indigoAccent flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-xs text-slate-400"></i>
+                    <span>Garland, TX 75043</span>
+                  </p>
+                  <p class="text-slate-600 text-xs sm:text-sm flex items-center gap-2">
+                    <i class="fa-regular fa-envelope text-xs text-slate-400"></i>
+                    <span>oliviabrown41807@gmail.com</span>
+                  </p>
+                  <p class="text-slate-500 text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-phone text-xs text-slate-400"></i>
+                    <span>+1 (469) 847-8519</span>
+                  </p>
+                </div>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-100">
+                <button onclick="navigateTo('contact')" class="w-full py-2.5 px-4 rounded-xl bg-indigoAccent hover:bg-indigoHover text-white font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-sm">
+                  <span>Send Direct Message</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTER COLUMN (4 cols): Prominent [HEADSHOT HERE] Hero Portrait Card -->
+          <div class="lg:col-span-4 flex">
+            <div class="w-full bg-indigo-50/60 rounded-2xl border-2 border-indigoAccent p-6 shadow-sm flex flex-col items-center justify-between text-center relative overflow-hidden min-h-[360px] sm:min-h-[410px]">
+              <div class="w-full flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-indigoAccent">
+                <span>OLIVIA BROWN</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-indigo-200">GARLAND, TX</span>
+              </div>
+
+              <!-- Portrait Display Container -->
+              <div id="home-headshot-container" class="my-4 w-full flex-1 flex flex-col items-center justify-center">
+                <!-- Default Vector Silhouette / Monogram Placeholder -->
+                <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-2xl bg-white border border-indigo-200 shadow-inner flex flex-col items-center justify-center p-4 relative group">
+                  <svg class="w-20 h-20 text-indigoAccent/80 mb-1" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="40" cy="28" r="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+                    <path d="M16 66C16 53.8497 26.7452 44 40 44C53.2548 44 64 53.8497 64 66" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="font-heading font-extrabold text-xs tracking-widest text-indigoAccent uppercase">
+                    [HEADSHOT HERE]
+                  </span>
+                </div>
+                <p class="mt-3 font-heading font-bold text-base text-inkPrimary">Olivia Brown</p>
+                <p class="text-xs text-slate-600">Psychology &amp; Creative Arts &bull; COMM 2301</p>
+              </div>
+
+              <!-- Upload / Replace Photo Trigger for Video Recording -->
+              <div class="w-full pt-3 border-t border-indigo-200/70 flex items-center justify-center gap-2">
+                <button onclick="triggerHeadshotUpload()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigoAccent hover:text-white text-indigoAccent border border-indigo-200 text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-sm">
+                  <i class="fa-solid fa-camera"></i>
+                  <span id="home-upload-btn-label">Upload Headshot Photo</span>
+                </button>
+                <button id="reset-headshot-btn" onclick="resetHeadshot()" class="hidden px-2.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-semibold" title="Reset placeholder">
+                  <i class="fa-solid fa-rotate-left"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN (4 cols): "PROJECTS" Card (Featured P1 + P2–P4 & P5–P7 Grid) -->
+          <div class="lg:col-span-4 flex">
+            <div class="w-full bg-white rounded-2xl border border-cardBorder p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h2 class="font-heading font-extrabold text-sm tracking-wider uppercase text-inkPrimary">
+                    PROJECTS
+                  </h2>
+                  <button onclick="navigateTo('portfolio')" class="text-xs font-bold text-indigoAccent hover:underline">
+                    View All (7) &rarr;
+                  </button>
+                </div>
+
+                <!-- Project 1 (Featured) Highlighted in Magenta/Berry Accent -->
+                <div onclick="openProjectModal(0)" role="button" tabindex="0" class="cursor-pointer rounded-xl bg-magentaLight border border-pink-200 hover:border-magentaAccent p-4 transition-all group mb-4">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="font-heading font-extrabold text-sm text-magentaAccent group-hover:underline">
+                      Project 1 (Featured)
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full bg-white text-magentaAccent border border-pink-200 text-[10px] font-bold uppercase">
+                      COMM 2301 Deck
+                    </span>
+                  </div>
+                  <p class="text-xs font-semibold text-inkPrimary mb-1">
+                    Evolution of Media Technologies
+                  </p>
+                  <p class="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">
+                    Original 10-slide multi-Media deck with Lauren Alexander illustrating changes in technology &amp; history across 6 mass Media industries.
+                  </p>
+                  <div class="mt-2.5 flex items-center justify-between text-[11px] font-bold text-magentaAccent">
+                    <span>Click to Inspect Case Study</span>
+                    <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+                  </div>
+                </div>
+
+                <!-- 2-Row Clickable Project Pills Grid: P2-P4 & P5-P7 -->
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <span>Additional Showcased Projects</span>
+                    <span>P2 – P7</span>
+                  </div>
+
+                  <!-- Row 1: P2, P3, P4 -->
+                  <div class="grid grid-cols-3 gap-2">
+                    <button onclick="openProjectModal(1)" class="p-2.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-200 hover:border-indigoAccent text-center transition-all group">
+                      <span class="block font-heading font-extrabold text-xs text-indigoAccent">P2</span>
+                      <span class="block text-[10px] text-slate-600 font-medium truncate mt-0.5">UX Wireframe</span>
+                    </button>
+                    <button onclick="openProjectModal(2)" class="p-2.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-200 hover:border-indigoAccent text-center transition-all group">
+                      <span class="block font-heading font-extrabold text-xs text-indigoAccent">P3</span>
+                      <span class="block text-[10px] text-slate-600 font-medium truncate mt-0.5">Alcohol Campaign</span>
+                    </button>
+                    <button onclick="openProjectModal(3)" class="p-2.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-200 hover:border-indigoAccent text-center transition-all group">
+                      <span class="block font-heading font-extrabold text-xs text-indigoAccent">P4</span>
+                      <span class="block text-[10px] text-slate-600 font-medium truncate mt-0.5">Study, Don't Scroll</span>
+                    </button>
+                  </div>
+
+                  <!-- Row 2: P5, P6, P7 -->
+                  <div class="grid grid-cols-3 gap-2">
+                    <button onclick="openProjectModal(4)" class="p-2.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-200 hover:border-indigoAccent text-center transition-all group">
+                      <span class="block font-heading font-extrabold text-xs text-indigoAccent">P5</span>
+                      <span class="block text-[10px] text-slate-600 font-medium truncate mt-0.5">Fred Hampton</span>
+                    </button>
+                    <button onclick="openProjectModal(5)" class="p-2.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-200 hover:border-indigoAccent text-center transition-all group">
+                      <span class="block font-heading font-extrabold text-xs text-indigoAccent">P6</span>
+                      <span class="block text-[10px] text-slate-600 font-medium truncate mt-0.5">Wave Physics</span>
+                    </button>
+                    <button onclick="openProjectModal(6)" class="p-2.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-200 hover:border-indigoAccent text-center transition-all group">
+                      <span class="block font-heading font-extrabold text-xs text-indigoAccent">P7</span>
+                      <span class="block text-[10px] text-slate-600 font-medium truncate mt-0.5">Culture Essay</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-slate-100">
+                <button onclick="navigateTo('portfolio')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigoAccent text-white font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
+                  <span>Open Full Portfolio Showcase</span>
+                  <i class="fa-solid fa-grid-2 text-[11px]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Quick Summary Strip (COMM 2301 Alignment) -->
+        <div class="mt-8 bg-white rounded-2xl border border-cardBorder p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigoAccent flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-compass-drafting"></i>
+            </div>
+            <div>
+              <h3 class="font-heading font-bold text-sm text-inkPrimary">1-Click UX Architecture &bull; 7 Digital Projects</h3>
+              <p class="text-xs text-slate-500">
+                Designed with scannable card hierarchy, clear typography, and immediate access to all 5 COMM 2301 required pages.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="navigateTo('about')" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-indigoAccent text-xs font-bold text-inkPrimary transition-colors">
+              About Me
+            </button>
+            <button onclick="navigateTo('portfolio')" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-indigoAccent text-xs font-bold text-inkPrimary transition-colors">
+              Projects (P1–P7)
+            </button>
+            <button onclick="navigateTo('resume')" class="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigoAccent hover:bg-indigoAccent hover:text-white text-xs font-bold transition-colors">
+              Résumé
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 02: ABOUT ME PAGE (2-Column Asymmetric Wireframe)    -->
+    <!-- ========================================================= -->
+    <section id="page-about" class="page-section">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+        <!-- Main Asymmetric Wireframe Card -->
+        <div class="bg-white rounded-3xl border border-cardBorder p-7 sm:p-11 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+            <!-- Left Column (7 cols): "Professional Bio" + Multi-paragraph narrative + Dark "Download Resume" Button -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigoAccent text-xs font-bold uppercase tracking-wider">
+                COMM 2301 &bull; Personal Brand &amp; Background
+              </div>
+
+              <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-inkPrimary tracking-tight">
+                Professional Bio
+              </h1>
+
+              <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p>
+                  Detail-oriented Early College graduate with an <strong class="font-semibold text-inkPrimary">Associate of Arts in Creative Arts</strong> earned through North Garland High School's dual credit program at Richland Community College, and currently pursuing a <strong class="font-semibold text-inkPrimary">Bachelor's degree in Psychology at UT Dallas</strong>.
+                </p>
+                <p>
+                  Skilled in organization, scheduling, customer service, Microsoft Office, and digital communication technologies, with experience balancing demanding academic responsibilities alongside professional office experience through my <strong class="font-semibold text-inkPrimary">Summer Internship at Inwood National Bank</strong>.
+                </p>
+                <p>
+                  Through <strong class="font-semibold text-inkPrimary">COMM 2301</strong>, I have expanded my ability to synthesize communication frameworks, design clear visual presentations, and build structured user-centered digital projects that bridge creative media and workplace professionalism.
+                </p>
+              </div>
+
+              <!-- Prominent Dark Rounded "Download Resume" Button (#111827) matching Wireframe -->
+              <div class="pt-4 flex flex-wrap items-center gap-3.5">
+                <button onclick="openAndPrintResume()" class="px-6 py-3.5 rounded-xl bg-[#111827] hover:bg-indigoAccent text-white font-bold text-sm shadow-sm transition-all inline-flex items-center gap-2.5">
+                  <i class="fa-solid fa-download"></i>
+                  <span>Download Resume</span>
+                </button>
+                <button onclick="navigateTo('resume')" class="px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-inkPrimary font-semibold text-sm transition-colors">
+                  View Full Résumé Page
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column (5 cols): Enlarged [HEADSHOT] Portrait Frame -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-magentaLight border-2 border-magentaAccent p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[340px] sm:min-h-[390px] relative">
+                <div id="about-headshot-container" class="w-full flex-1 flex flex-col items-center justify-center">
+                  <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl bg-white border border-pink-200 shadow-sm flex flex-col items-center justify-center p-4">
+                    <svg class="w-24 h-24 text-magentaAccent/80 mb-2" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <circle cx="40" cy="28" r="14" fill="#FDF2F8" stroke="#DB2777" stroke-width="2.5"/>
+                      <path d="M16 66C16 53.8497 26.7452 44 40 44C53.2548 44 64 53.8497 64 66" fill="#FDF2F8" stroke="#DB2777" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="font-heading font-extrabold text-sm tracking-widest text-magentaAccent uppercase">
+                      [HEADSHOT]
+                    </span>
+                  </div>
+                </div>
+
+                <div class="mt-5 w-full pt-4 border-t border-pink-200/80 flex items-center justify-between">
+                  <div class="text-left">
+                    <p class="font-heading font-bold text-sm text-inkPrimary">Olivia Brown</p>
+                    <p class="text-xs text-slate-600">Garland, TX 75043</p>
+                  </div>
+                  <button onclick="triggerHeadshotUpload()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-magentaAccent hover:text-white text-magentaAccent border border-pink-200 text-xs font-bold transition-colors">
+                    <i class="fa-solid fa-camera mr-1"></i> Photo
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Core Competencies & COMM 2301 Reflection Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <div class="bg-white rounded-2xl border border-cardBorder p-6 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigoAccent flex items-center justify-center mb-3.5">
+              <i class="fa-solid fa-film"></i>
+            </div>
+            <h2 class="font-heading font-bold text-base text-inkPrimary mb-1.5">Multimedia &amp; B-Roll Storytelling</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Macro object framing, scripted voiceovers, Canva motion graphics, and intentional pacing learned in COMM 2301.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-cardBorder p-6 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-pink-50 text-magentaAccent flex items-center justify-center mb-3.5">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <h2 class="font-heading font-bold text-base text-inkPrimary mb-1.5">Corporate Office Administration</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Proven executive support, client documentation, and scheduling precision from Inwood National Bank.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-cardBorder p-6 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigoAccent flex items-center justify-center mb-3.5">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h2 class="font-heading font-bold text-base text-inkPrimary mb-1.5">IT Systems &amp; UX Architecture</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Hardware/software troubleshooting, plain-language technical documentation, and user-centered web design.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 03: PORTFOLIO / PROJECTS (Hero + 3-Col + Bottom CTA) -->
+    <!-- ========================================================= -->
+    <section id="page-portfolio" class="page-section">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+        <!-- Page Heading -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-indigoAccent">Portfolio &amp; Projects</span>
+            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-inkPrimary mt-1 tracking-tight">
+              Hero Showcase &amp; Project Archive
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 max-w-md">
+            Click any project card to open its full 4-part COMM 2301 case study modal.
+          </p>
+        </div>
+
+        <!-- TOP HERO SHOWCASE CARD: Featured Project (Project 1) -->
+        <div class="bg-white rounded-3xl border border-cardBorder p-6 sm:p-9 shadow-sm mb-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+            <!-- Large Thumbnail on Left -->
+            <div class="lg:col-span-5">
+              <div onclick="openProjectModal(0)" role="button" tabindex="0" class="cursor-pointer rounded-2xl bg-gradient-to-br from-indigo-600 via-indigoAccent to-magentaAccent p-6 sm:p-8 text-white shadow-md hover:shadow-lg transition-all flex flex-col justify-between min-h-[260px] group">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold uppercase tracking-wider">
+                    HERO SHOWCASE &bull; P1
+                  </span>
+                  <i class="fa-solid fa-layer-group text-2xl text-white/90 group-hover:scale-110 transition-transform"></i>
+                </div>
+                <div class="my-6">
+                  <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-display text-xl"></i>
+                  </div>
+                  <p class="font-heading font-extrabold text-lg sm:text-xl leading-snug">
+                    Evolution of Media Technologies
+                  </p>
+                  <p class="text-xs text-indigo-100 mt-1">
+                    Olivia Brown &amp; Lauren Alexander &bull; 10-Slide COMM 2301 Deck
+                  </p>
+                </div>
+                <div class="text-xs font-bold uppercase tracking-wider text-white/90 flex items-center gap-1.5">
+                  <span>Launch Interactive Case Study</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Featured Project Full Description & Reflection Summary on Right -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-magentaLight text-magentaAccent border border-pink-200 text-xs font-bold">
+                  Featured Project (Project 1)
+                </span>
+                <span class="text-xs font-semibold text-slate-500">Co-authored by Olivia Brown &amp; Lauren Alexander | COMM 2301</span>
+              </div>
+
+              <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-inkPrimary leading-tight">
+                Evolution of Media Technologies
+              </h2>
+
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Lauren Alexander (my fellow student) and i partnered to study; design &amp; create an original 10-slide multi-Media deck illustrating changes in technology &amp; history across 6 different mass Media industries – television, music recording/information economy, radio/podcasting, digital gaming, print/digital journalism, advertising/public relations/propaganda.
+              </p>
+
+              <!-- Inline Quick Preview of Rubric Reflection Points -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-canvasBg border border-slate-200/80">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-indigoAccent mb-1">Skills Demonstrated</p>
+                  <p class="text-xs text-slate-600 leading-relaxed">Visual slide creation/design comparison, academic concept translation to clear bullet point/takeaway visuals; Media literacy/theoretical synthesize; collaborating/co-authoring; APA citation source referencing.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-canvasBg border border-slate-200/80">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-magentaAccent mb-1">Why Featured</p>
+                  <p class="text-xs text-slate-600 leading-relaxed">Combines the foundational theories of comm 2301 with the demonstration of my ability to structure complex research into a well-designed, visually appealing presentation.</p>
+                </div>
+              </div>
+
+              <div class="pt-2">
+                <button onclick="openProjectModal(0)" class="px-5 py-3 rounded-xl bg-indigoAccent hover:bg-indigoHover text-white font-bold text-xs sm:text-sm transition-colors inline-flex items-center gap-2 shadow-sm">
+                  <span>Read Full 4-Part COMM 2301 Reflection</span>
+                  <i class="fa-solid fa-up-right-from-square text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-COLUMN ROW BELOW: Project 2, Project 3, and Project 4 Medium Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <!-- Project 2: Portfolio Website Wireframe & UX Architecture -->
+          <article class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-sm hover:border-indigoAccent transition-all flex flex-col justify-between">
+            <div>
+              <div class="h-32 rounded-xl bg-indigo-50 border border-indigo-200 mb-4 p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-indigoAccent uppercase">Project 2 &bull; 10/25/26</span>
+                  <i class="fa-solid fa-sitemap text-indigoAccent"></i>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-center">
+          <!-- Project 3: Better Together — College Alcohol Prevention & Campaign -->
+          <article class="bg-white rounded-2xl border border-pink-200 p-6 shadow-sm hover:border-magentaAccent transition-all flex flex-col justify-between">
+            <div>
+              <div class="h-32 rounded-xl bg-pink-50 border border-pink-200 mb-4 p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-magentaAccent uppercase">Project 3 &bull; PSYC 2301</span>
+                  <i class="fa-solid fa-bullhorn text-magentaAccent"></i>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-center">
+                  <div class="bg-white/90 rounded-lg py-1 px-1 border border-pink-100">
+                    <span class="block font-heading font-extrabold text-xs text-magentaAccent">18–20s</span>
+                    <span class="block text-[9px] text-slate-500 font-semibold">Target Women</span>
+                  </div>
+                  <div class="bg-white/90 rounded-lg py-1 px-1 border border-pink-100">
+                    <span class="block font-heading font-extrabold text-xs text-indigoAccent">30.8%</span>
+                    <span class="block text-[9px] text-slate-500 font-semibold">Instagram</span>
+                  </div>
+                  <div class="bg-white/90 rounded-lg py-1 px-1 border border-pink-100">
+                    <span class="block font-heading font-extrabold text-xs text-inkPrimary">3 Ads</span>
+                    <span class="block text-[9px] text-slate-500 font-semibold">Stronger Together</span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="font-heading font-bold text-lg text-inkPrimary mb-2">
+                Better Together — Alcohol Prevention &amp; Campaign
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                Research paper and "Stronger Together" social media campaign targeting college women (18–late 20s) with Instagram audience data, CBT and family therapy insights, and 3 scripted video ads.
+              </p>
+            </div>
+            <button onclick="openProjectModal(2)" class="w-full py-2.5 px-4 rounded-xl bg-pink-50 hover:bg-magentaAccent text-magentaAccent hover:text-white font-bold text-xs uppercase tracking-wider transition-colors">
+              View Campaign Case Study
+            </button>
+          </article>
+
+          <!-- Project 4: "Study, Don't Scroll!" — Visual Storytelling & Media Literacy Series -->
+          <article class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-sm hover:border-indigoAccent transition-all flex flex-col justify-between">
+            <div>
+              <div class="h-32 rounded-xl bg-amber-50/80 border border-amber-200 mb-4 p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-amber-700 uppercase">Project 4 &bull; COMM 2301</span>
+                  <i class="fa-solid fa-camera text-amber-700"></i>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-center">
+                  <div class="bg-white/90 rounded-lg py-1 px-1 border border-amber-100">
+                    <span class="block font-heading font-extrabold text-xs text-amber-700">5 Shots</span>
+                    <span class="block text-[9px] text-slate-500 font-semibold">Photo Essay</span>
+                  </div>
+                  <div class="bg-white/90 rounded-lg py-1 px-1 border border-amber-100">
+                    <span class="block font-heading font-extrabold text-xs text-indigoAccent">Focus</span>
+                    <span class="block text-[9px] text-slate-500 font-semibold">Depth-of-Field</span>
+                  </div>
+                  <div class="bg-white/90 rounded-lg py-1 px-1 border border-amber-100">
+                    <span class="block font-heading font-extrabold text-xs text-inkPrimary">7 Slides</span>
+                    <span class="block text-[9px] text-slate-500 font-semibold">09/11/2026</span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="font-heading font-bold text-lg text-inkPrimary mb-2">
+                "Study, Don't Scroll!" — Visual Storytelling Series
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                A 5-shot sequential photo-essay exploring digital distraction, procrastination, and academic focus through intentional camera framing and depth-of-field choices.
+              </p>
+            </div>
+            <button onclick="openProjectModal(3)" class="w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigoAccent text-indigoAccent hover:text-white font-bold text-xs uppercase tracking-wider transition-colors">
+              View Photo Essay Case Study
+            </button>
+          </article>
+        </div>
+
+        <!-- EXPANDABLE ROW FOR PROJECTS 5–7 (Completing all 7 Blueprint Projects) -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between bg-white rounded-2xl border border-cardBorder px-6 py-4 shadow-sm">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigoAccent">Blueprint Archive (P5 – P7)</span>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Explore Fred Hampton Historical Research (P5), Wave Properties STEM Deck (P6), and El Salvador's Culture Essay (P7).
+              </p>
+            </div>
+            <button id="toggle-p5-p7-btn" onclick="toggleMoreProjects()" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigoAccent text-indigoAccent hover:text-white font-bold text-xs uppercase tracking-wider transition-colors shrink-0">
+              Show Projects 5–7 <i class="fa-solid fa-chevron-down ml-1"></i>
+            </button>
+          </div>
+
+          <div id="more-projects-grid" class="hidden grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+            <!-- Project 5: Fred Hampton -->
+            <article class="bg-white rounded-2xl border border-cardBorder p-6 shadow-sm hover:border-indigo-300 transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigoAccent text-xs font-extrabold">Project 5 &bull; History</span>
+                  <i class="fa-solid fa-landmark text-indigoAccent"></i>
+                </div>
+                <h3 class="font-heading font-bold text-base text-inkPrimary mb-2">
+                  Fred Hampton — Life, Achievements &amp; Historical Legacy
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                  An 11-slide archival-style multimedia presentation chronicling Civil Rights leader and Black Panther Party Deputy Chairman Fred Hampton's organizing, Rainbow Coalition, community programs, and historical legacy.
+                </p>
+              </div>
+              <button onclick="openProjectModal(4)" class="w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigoAccent text-indigoAccent hover:text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                View Historical Case Study
+              </button>
+            </article>
+
+            <!-- Project 6: Wave Properties & Behaviors -->
+            <article class="bg-white rounded-2xl border border-cardBorder p-6 shadow-sm hover:border-magentaAccent transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-pink-50 text-magentaAccent text-xs font-extrabold">Project 6 &bull; STEM Deck</span>
+                  <i class="fa-solid fa-wave-square text-magentaAccent"></i>
+                </div>
+                <h3 class="font-heading font-bold text-base text-inkPrimary mb-2">
+                  Wave Properties &amp; Behaviors — Collaborative STEM Deck
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                  A 19-slide collaborative physics presentation with Taurean Scott breaking down wave behaviors, transverse vs. longitudinal waves, EM vs. mechanical waves, the Doppler Effect, and wave-speed practice problems.
+                </p>
+              </div>
+              <button onclick="openProjectModal(5)" class="w-full py-2.5 px-4 rounded-xl bg-pink-50 hover:bg-magentaAccent text-magentaAccent hover:text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                View STEM Case Study
+              </button>
+            </article>
+
+            <!-- Project 7: El Salvador's Culture — Intercultural Communication Research Paper -->
+            <article class="bg-white rounded-2xl border border-cardBorder p-6 shadow-sm hover:border-indigo-300 transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigoAccent text-xs font-extrabold">Project 7 &bull; Research Essay</span>
+                  <i class="fa-solid fa-globe-americas text-indigoAccent"></i>
+                </div>
+                <h3 class="font-heading font-bold text-base text-inkPrimary mb-2">
+                  El Salvador's Culture — Intercultural Communication Research Paper
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                  A 7-page intercultural communication research essay analyzing how family structure, traditional gender roles, the Spanish language, and Christian beliefs shape daily life, values, and social identity in El Salvador.
+                </p>
+              </div>
+              <button onclick="openProjectModal(6)" class="w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigoAccent text-indigoAccent hover:text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                View Culture Case Study
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <!-- BOTTOM CTA BAR (Matching Wireframe Page 03) -->
+        <div class="bg-inkPrimary text-white rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 class="font-heading font-extrabold text-lg sm:text-xl">
+              Interested in Collaborating or Discussing My Work?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Available for communication internships, digital media production, and office operations roles in DFW.
+            </p>
+          </div>
+          <button onclick="navigateTo('contact')" class="px-6 py-3.5 rounded-xl bg-indigoAccent hover:bg-indigoHover text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors shrink-0 inline-flex items-center gap-2 shadow-sm">
+            <span>Get in Touch / Contact Me</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 04: RÉSUMÉ PAGE (Required by COMM 2301)              -->
+    <!-- ========================================================= -->
+    <section id="page-resume" class="page-section">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+        <!-- Action Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 no-print">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-indigoAccent">Curriculum Vitae</span>
+            <h1 class="font-heading font-extrabold text-3xl text-inkPrimary mt-1">Olivia Brown — Résumé</h1>
+          </div>
+          <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-[#111827] hover:bg-indigoAccent text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-sm transition-colors inline-flex items-center gap-2 self-start sm:self-auto">
+            <i class="fa-solid fa-print"></i>
+            <span>Print / Save as PDF</span>
+          </button>
+        </div>
+
+        <!-- Printable Résumé Sheet -->
+        <div id="resume-sheet" class="bg-white rounded-3xl border border-cardBorder shadow-sm p-7 sm:p-11 space-y-7">
+          <!-- Header -->
+          <div class="border-b-2 border-inkPrimary pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-inkPrimary tracking-tight">
+                Olivia Brown
+              </h2>
+              <p class="text-indigoAccent font-bold text-sm mt-1">
+                Psychology &amp; Creative Arts &bull; Administrative &amp; Digital Communication
+              </p>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-600 sm:text-right space-y-1">
+              <p><i class="fa-solid fa-location-dot text-indigoAccent mr-1.5"></i>Garland, TX 75043</p>
+              <p><i class="fa-regular fa-envelope text-indigoAccent mr-1.5"></i>oliviabrown41807@gmail.com</p>
+              <p><i class="fa-solid fa-phone text-indigoAccent mr-1.5"></i>+1 (469) 847-8519</p>
+            </div>
+          </div>
+
+          <!-- Professional Summary -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-widest text-indigoAccent mb-2">Professional Summary</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Detail-oriented Early College graduate with an Associate of Arts in Creative Arts earned through North Garland High School's dual credit program. Skilled in organization, scheduling, and technology, with experience balancing demanding academic responsibilities. Tech-savvy and adaptable, eager to contribute strong communication and administrative support skills to an assistant role in a professional office setting.
+            </p>
+          </div>
+
+          <!-- Work Experience -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-widest text-indigoAccent mb-3">Work Experience</h3>
+            <div>
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <h4 class="font-heading font-bold text-inkPrimary text-base">Inwood National Bank (Summer Internship)</h4>
+                  <p class="text-sm font-semibold text-magentaAccent">Dallas / Garland, TX</p>
+                </div>
+                <span class="text-xs font-bold text-slate-500">June 2026 to August 2026</span>
+              </div>
+              <ul class="mt-2 space-y-1.5 text-sm text-slate-600 list-disc list-inside">
+                <li>Supported daily office administration, scheduling, and professional communication workflows in a corporate banking environment.</li>
+                <li>Applied organizational and Microsoft Office skills to maintain accurate documentation and assist team operations.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-widest text-indigoAccent mb-3">Education</h3>
+            <div class="space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <h4 class="font-heading font-bold text-inkPrimary text-base">Psychology (Bachelor's degree)</h4>
+                  <p class="text-sm text-slate-600">UT Dallas</p>
+                </div>
+                <span class="text-xs font-bold text-slate-500">August 2025 to Present</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <h4 class="font-heading font-bold text-inkPrimary text-base">Creative Arts (Associate's degree)</h4>
+                  <p class="text-sm text-slate-600">Richland Community College — Dallas, TX (North Garland High School Early College Dual Credit)</p>
+                </div>
+                <span class="text-xs font-bold text-slate-500">August 2021 to May 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills & Leadership -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-widest text-indigoAccent mb-3">Skills</h3>
+              <ul class="space-y-2 text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigoAccent"></span>Organizational skills</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigoAccent"></span>Communication skills</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigoAccent"></span>Customer service</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigoAccent"></span>Microsoft Office</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-widest text-indigoAccent mb-3">Leadership</h3>
+              <div class="p-4 rounded-xl bg-canvasBg border border-slate-200/80 text-sm text-slate-600">
+                <p class="font-semibold text-inkPrimary mb-1">Academic &amp; Collaborative Leadership</p>
+                <p class="text-xs leading-relaxed">
+                  Early College dual-credit program graduate and collaborative project co-lead in COMM 2301 (<em>Evolution of Media Technologies</em>).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 05: CONTACT PAGE (2-Column Wireframe)                -->
+    <!-- ========================================================= -->
+    <section id="page-contact" class="page-section">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-indigoAccent">Connect &amp; Inquiries</span>
+          <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-inkPrimary mt-1 tracking-tight">
+            Contact Olivia Brown
+          </h1>
+        </div>
+
+        <!-- 2-COLUMN WIREFRAME LAYOUT -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left Column (7 cols): "Direct Email Form" -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-cardBorder p-7 sm:p-9 shadow-sm">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h2 class="font-heading font-extrabold text-xl text-inkPrimary">Direct Email Form</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Send a direct inquiry regarding internships, media projects, or COMM 2301 feedback.
+                </p>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigoAccent flex items-center justify-center">
+                <i class="fa-regular fa-envelope text-lg"></i>
+              </div>
+            </div>
+
+            <!-- Instant Confirmation State -->
+            <div id="contact-success" class="hidden mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3">
+              <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5"></i>
+              <div>
+                <p class="font-bold text-sm">Email Sent Successfully!</p>
+                <p id="contact-success-text" class="text-xs sm:text-sm text-emerald-800 mt-0.5"></p>
+              </div>
+            </div>
+
+            <form id="contact-form" novalidate class="space-y-4">
+              <div>
+                <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-inkPrimary mb-1.5">
+                  Requester Name <span class="text-magentaAccent">*</span>
+                </label>
+                <input type="text" id="contact-name" placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigoAccent focus:border-transparent transition-all" />
+                <p id="error-name" class="hidden text-xs text-rose-600 mt-1 font-medium">Please enter your name.</p>
+              </div>
+
+              <div>
+                <label for="contact-return" class="block text-xs font-bold uppercase tracking-wider text-inkPrimary mb-1.5">
+                  Return Email or Phone <span class="text-magentaAccent">*</span>
+                </label>
+                <input type="text" id="contact-return" placeholder="name@organization.com or (214) 555-0199" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigoAccent focus:border-transparent transition-all" />
+                <p id="error-return" class="hidden text-xs text-rose-600 mt-1 font-medium">Please enter a valid return email address or phone number.</p>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider text-inkPrimary mb-1.5">
+                  Message <span class="text-magentaAccent">*</span>
+                </label>
+                <textarea id="contact-message" rows="5" placeholder="Write your message or opportunity details here..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigoAccent focus:border-transparent transition-all"></textarea>
+                <p id="error-message" class="hidden text-xs text-rose-600 mt-1 font-medium">Please enter a message (minimum 8 characters).</p>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigoAccent hover:bg-indigoHover text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-sm transition-colors inline-flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+                <span>Send Email</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Column (5 cols): "Social & More Links" -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-white rounded-3xl border border-cardBorder p-7 shadow-sm space-y-5">
+              <div>
+                <h2 class="font-heading font-extrabold text-xl text-inkPrimary">Social &amp; More Links</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Connect professionally or review curated media links below.
+                </p>
+              </div>
+
+              <!-- Prominent LinkedIn Button ("in") matching Wireframe -->
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="w-full p-4 rounded-2xl bg-[#0A66C2] hover:bg-[#004182] text-white flex items-center justify-between shadow-sm transition-all group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-xl bg-white text-[#0A66C2] flex items-center justify-center font-heading font-extrabold text-xl">
+                    in
+                  </div>
+                  <div>
+                    <span class="block font-heading font-bold text-sm">LinkedIn Profile</span>
+                    <span class="block text-xs text-blue-100">/in/oliviamariebrown</span>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </a>
+
+              <!-- "Email Me" Direct Card -->
+              <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-indigoAccent text-white flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <div>
+                    <span class="block text-xs font-extrabold uppercase tracking-wider text-indigoAccent">Email Me</span>
+                    <span class="block text-xs sm:text-sm font-semibold text-inkPrimary">oliviabrown41807@gmail.com</span>
+                    <span class="block text-xs text-slate-500 mt-0.5">+1 (469) 847-8519 &bull; Garland, TX 75043</span>
+                  </div>
+                </div>
+                <button onclick="copyEmailAddress()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-indigoAccent hover:text-white text-indigoAccent border border-indigo-200 text-xs font-bold transition-colors shrink-0">
+                  Copy
+                </button>
+              </div>
+              <p id="email-copied-toast" class="hidden text-xs font-semibold text-emerald-600 text-right -mt-3">
+                Email copied to clipboard!
+              </p>
+
+              <!-- Curated External Links Below Profile -->
+              <div class="pt-3 border-t border-slate-100">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
+                  More Links &amp; Curated Resources
+                </p>
+                <div class="space-y-2.5">
+                  <button onclick="openProjectModal(0)" class="w-full p-3 rounded-xl bg-canvasBg hover:bg-magentaLight border border-slate-200 hover:border-pink-200 flex items-center justify-between text-left transition-colors group">
+                    <div class="flex items-center gap-2.5">
+                      <i class="fa-solid fa-film text-magentaAccent text-sm"></i>
+                      <span class="text-xs sm:text-sm font-semibold text-inkPrimary group-hover:text-magentaAccent">Digital Video &amp; B-Roll Reel</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                  </button>
+
+                  <button onclick="openProjectModal(2)" class="w-full p-3 rounded-xl bg-canvasBg hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 flex items-center justify-between text-left transition-colors group">
+                    <div class="flex items-center gap-2.5">
+                      <i class="fa-solid fa-clapperboard text-indigoAccent text-sm"></i>
+                      <span class="text-xs sm:text-sm font-semibold text-inkPrimary group-hover:text-indigoAccent">Letterboxd Film &amp; Media Diary</span>
+                    </div>
+                  <button onclick="openProjectModal(1)" class="w-full p-3 rounded-xl bg-canvasBg hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 flex items-center justify-between text-left transition-colors group">
+                    <div class="flex items-center gap-2.5">
+                      <i class="fa-solid fa-layer-group text-indigoAccent text-sm"></i>
+                      <span class="text-xs sm:text-sm font-semibold text-inkPrimary group-hover:text-indigoAccent">COMM 2301 Capstone UX Deck (P2)</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-cardBorder mt-auto no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <span class="font-bold text-inkPrimary">&copy; 2026 Olivia Brown.</span> COMM 2301 Final Capstone Portfolio &bull; Garland, TX 75043
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-bold uppercase tracking-wider">
+        <button onclick="navigateTo('home')" class="hover:text-indigoAccent transition-colors">Home</button>
+        <button onclick="navigateTo('about')" class="hover:text-indigoAccent transition-colors">About</button>
+        <button onclick="navigateTo('portfolio')" class="hover:text-indigoAccent transition-colors">Portfolio</button>
+        <button onclick="navigateTo('resume')" class="hover:text-indigoAccent transition-colors">Résumé</button>
+        <button onclick="navigateTo('contact')" class="hover:text-indigoAccent transition-colors">Contact</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE CASE STUDY MODAL (All 7 Projects P1–P7)       -->
+  <!-- ========================================================= -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cardBorder p-6 sm:p-9 relative">
+      <!-- Close Button -->
+      <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-inkPrimary flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="pr-10 mb-6">
+        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+          <span id="modal-badge" class="px-3 py-1 rounded-full bg-magentaLight text-magentaAccent border border-pink-200 text-xs font-extrabold"></span>
+          <span id="modal-context" class="text-xs font-semibold text-slate-500"></span>
+        </div>
+        <h2 id="modal-title" class="font-heading font-extrabold text-2xl sm:text-3xl text-inkPrimary leading-snug"></h2>
+        <div id="modal-tools" class="flex flex-wrap gap-2 mt-3"></div>
+      </div>
+
+      <!-- Optional Visual Schematic Container (Shown for Project 2 Wireframe Deck) -->
+      <div id="modal-visual-preview" class="hidden mb-6"></div>
+
+      <!-- Four Required COMM 2301 Rubric Points -->
+      <div class="space-y-4 border-t border-slate-200 pt-6">
+        <div class="bg-canvasBg p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-indigoAccent mb-1.5 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group"></i> 1. What did this project involve?
+          </h3>
+          <p id="modal-involved" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div class="bg-canvasBg p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-indigoAccent mb-1.5 flex items-center gap-2">
+            <i class="fa-solid fa-screwdriver-wrench"></i> 2. Skills that were demonstrated in this project.
+          </h3>
+          <p id="modal-skills" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div class="bg-canvasBg p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-indigoAccent mb-1.5 flex items-center gap-2">
+            <i class="fa-solid fa-lightbulb"></i> 3. What was learned?
+          </h3>
+          <p id="modal-learned" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div class="bg-magentaLight/80 p-4 sm:p-5 rounded-2xl border border-pink-200">
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-magentaAccent mb-1.5 flex items-center gap-2">
+            <i class="fa-solid fa-star"></i> 4. Why is this featured on my capstone portfolio?
+          </h3>
+          <p id="modal-selected" class="text-sm text-inkPrimary leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Modal Cycle Footer -->
+      <div class="mt-7 pt-5 border-t border-slate-200 flex items-center justify-between">
+        <button onclick="cycleModalProject(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs sm:text-sm font-bold text-inkPrimary">
+          &larr; Previous (P<span id="prev-p-num"></span>)
+        </button>
+        <span class="text-xs font-bold text-slate-400">
+          Project <span id="curr-p-num"></span> of 7
+        </span>
+        <button onclick="cycleModalProject(1)" class="px-4 py-2.5 rounded-xl bg-indigoAccent hover:bg-indigoHover text-xs sm:text-sm font-bold text-white">
+          Next (P<span id="next-p-num"></span>) &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Complete 7-Project Dataset matching Olivia's Blueprint (P1–P7)
+    const portfolioProjects = [
+      {
+        id: 0,
+        code: "Project 1 (Featured)",
+        context: "Co-authored by Olivia Brown & Lauren Alexander | COMM 2301",
+        title: "Evolution of Media Technologies",
+        tools: ["10-Slide Multi-Media Deck", "Cultivation Theory", "Social Learning Theory", "Third-Person Effect", "APA Citations"],
+        involved: "Lauren Alexander (my fellow student) and i partnered to study; design & create an original 10-slide multi-Media deck illustrating changes in technology & history across 6 different mass Media industries – television, music recording/information economy, radio/podcasting, digital gaming, print/digital journalism, advertising/public relations/propaganda. We compared historical similarities such as broadcast TV vs streaming, physical vinyl vs Spotify analytics, & the game Boy vs the nintendo switch using communication frameworks i.e. Cultivation Theory, Social Learning Theory, third-person effect – each framework supported by at least one APA citation.",
+        skills: "Visual slide creation/design comparison, academic concept translation to clear bullet point/takeaway visuals; Media literacy/theoretical synthesize; collaborating/co-authoring; APA citation source referencing.",
+        learned: "The repeated patterns of technological disruptions that reshape both the way businesses operate and the behavior of their consumers — transforming mass audiences who are passive/scheduled into fragmented/digitally-driven communities — were demonstrated. Additionally, working with 6 different Media areas has helped reinforce how the theory/concepts presented in Media, Society, Culture and You illustrate many of the current examples of the second screen social viewer, user-driven gate-watcher of news, and the use of influencers to promote products.",
+        selected: "I have chosen this project as my featured capstone exhibit because it combines the foundational theories of comm 2301 with the demonstration of my ability to structure complex research into a well-designed, visually appealing presentation. It illustrates both my knowledge of digital Media's evolution and demonstrates my effectiveness in working collaboratively with others to produce a structured communication product."
+      },
+      {
+        id: 1,
+        code: "Project 2",
+        context: "Olivia Brown | COMM 2301 • October 25, 2026",
+        title: "Portfolio Website Wireframe & UX Architecture",
+        tools: ["8-Slide UX Deck", "4 Core Navigation Pages", "7 Digital Project Slots", "1-Click Header UX", "Low-Fidelity Wireframes"],
+        visualPreviewHtml: `
+          <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigoAccent">Site Blueprint &amp; Design Strategy Overview</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white border border-indigo-200 text-[11px] font-bold text-slate-600">COMM 2301 &bull; 10/25/26</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="bg-white rounded-xl p-3 border border-indigo-100 shadow-xs">
+                <span class="block font-heading font-extrabold text-lg text-indigoAccent">4</span>
+                <span class="block text-[11px] font-bold text-inkPrimary">Core Navigation Pages</span>
+                <span class="block text-[10px] text-slate-500">Home &bull; About &bull; Portfolio &bull; Contact</span>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-indigo-100 shadow-xs">
+                <span class="block font-heading font-extrabold text-lg text-magentaAccent">7</span>
+                <span class="block text-[11px] font-bold text-inkPrimary">Showcased Digital Projects</span>
+                <span class="block text-[10px] text-slate-500">Featured P1 + P2–P7 Grid</span>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-indigo-100 shadow-xs">
+                <span class="block font-heading font-extrabold text-lg text-inkPrimary">1-Click</span>
+                <span class="block text-[11px] font-bold text-inkPrimary">Seamless Header Access</span>
+                <span class="block text-[10px] text-slate-500">Frictionless Navigation</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="bg-white/90 rounded-xl p-2.5 border border-slate-200">
+                <p class="font-bold text-inkPrimary">Curious Visitors</p>
+                <p class="text-[11px] text-slate-500">Seekers exploring online portfolios.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-2.5 border border-slate-200">
+                <p class="font-bold text-inkPrimary">Intuitive Flow</p>
+                <p class="text-[11px] text-slate-500">Frictionless navigation across all pages.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-2.5 border border-slate-200">
+                <p class="font-bold text-inkPrimary">Clear Presentation</p>
+                <p class="text-[11px] text-slate-500">Scannable layouts for effortless reading.</p>
+              </div>
+            </div>
+          </div>
+        `,
+        involved: "Designed an 8-slide UX architecture and page-by-page wireframe presentation for COMM 2301 mapping the site blueprint (4 core navigation pages, 7 digital project slots, and 1-click header access), audience and design strategy (Curious Visitors, Intuitive Flow, Clear Presentation), and low-fidelity layouts for Home, About Me, Portfolio/Projects, and Contact.",
+        skills: "UX information architecture, low-fidelity wireframing, user-flow mapping, visual hierarchy planning, and translating hand-drawn sketches into structured digital slide mockups.",
+        learned: "Planning layout hierarchy and user flow before writing code ensures scannable pages, consistent navigation, and a clear path for recruiters and visitors to inspect featured work and contact details.",
+        selected: "Including the wireframe deck alongside the live website demonstrates the full end-to-end design process—from early paper sketches and UX slide blueprints to a functional, responsive capstone portfolio."
+      },
+      {
+        id: 2,
+        code: "Project 3",
+        context: "Olivia Brown | Psychology 2301 - 81M17",
+        title: "Better Together — College Alcohol Prevention & Campaign",
+        tools: ["PSYC 2301 Research Paper", "Instagram Audience Analytics", "CBT & Family Therapy", "3 Scripted Video Ads", "APA Citations"],
+        visualPreviewHtml: `
+          <div class="rounded-2xl bg-pink-50/70 border border-pink-200 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-magentaAccent">"Stronger Together" Campaign Overview</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white border border-pink-200 text-[11px] font-bold text-slate-600">PSYC 2301 - 81M17</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="bg-white rounded-xl p-3 border border-pink-100 shadow-xs">
+                <span class="block font-heading font-extrabold text-base text-magentaAccent">Women 18–20s</span>
+                <span class="block text-[11px] font-bold text-inkPrimary">Target Group</span>
+                <span class="block text-[10px] text-slate-500">College Transition Focus</span>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-pink-100 shadow-xs">
+                <span class="block font-heading font-extrabold text-base text-indigoAccent">30.8%</span>
+                <span class="block text-[11px] font-bold text-inkPrimary">Instagram Share</span>
+                <span class="block text-[10px] text-slate-500">Primary Outreach Platform</span>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-pink-100 shadow-xs">
+                <span class="block font-heading font-extrabold text-base text-inkPrimary">CBT &amp; Family</span>
+                <span class="block text-[11px] font-bold text-inkPrimary">Evidence-Based Care</span>
+                <span class="block text-[10px] text-slate-500">Relapse Prevention</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="bg-white/90 rounded-xl p-2.5 border border-slate-200">
+                <p class="font-bold text-inkPrimary">Ad #1: Choose Success</p>
+                <p class="text-[11px] text-slate-500">"Choose real fun, become the best you, no alcohol needed."</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-2.5 border border-slate-200">
+                <p class="font-bold text-inkPrimary">Ad #2: Genuine Bonds</p>
+                <p class="text-[11px] text-slate-500">"Fuel your fire with genuine bonds and real friendships."</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-2.5 border border-slate-200">
+                <p class="font-bold text-inkPrimary">Ad #3: Discover Talent</p>
+                <p class="text-[11px] text-slate-500">"Use your talent to push away anything holding you back."</p>
+              </div>
+            </div>
+          </div>
+        `,
+        involved: "Authored a 6-page Psychology 2301 research paper and public health campaign proposal ('Better Together' / 'Stronger Together') addressing college binge drinking among young women aged 18 to late 20s. Integrated SAMHSA/NIH survey data, Statista Instagram demographic research (30.8% target user share), evidence-based Cognitive-Behavioral Therapy (CBT) and family therapy interventions, three scripted short-form video concepts narrated by Ayo Edebiri, and post-campaign survey measurement.",
+        skills: "Behavioral research synthesis, audience demographic targeting, persuasive health campaign scriptwriting, evidence-based intervention design, and APA source citation.",
+        learned: "Learned how environmental transitions like entering college increase vulnerability to binge drinking among young women, and how pairing platform-specific demographic data with supportive, strength-based storytelling and post-ad surveys creates measurable outreach.",
+        selected: "Bridges my Psychology major at UT Dallas with strategic communication—demonstrating how psychological research and audience analytics directly inform persuasive, compassionate media campaigns."
+      },
+      {
+        id: 3,
+        code: "Project 4",
+        context: "Olivia Brown | COMM TECH SKILLS 2301.0W1 • September 11, 2026",
+        title: "\"Study, Don't Scroll!\" — Visual Storytelling & Media Literacy Series",
+        tools: ["5-Shot Photo Essay", "Depth-of-Field Framing", "COMM 2301.0W1", "Visual Semiotics", "Media Literacy"],
+        visualPreviewHtml: `
+          <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Visual Storytelling &amp; Camera Framing Snapshot</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-amber-200 text-[11px] font-bold text-amber-800">5-Shot Photo Essay</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-amber-200 text-[11px] font-bold text-indigoAccent">Depth-of-Field Framing</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-amber-200 text-[11px] font-bold text-slate-600">COMM 2301.0W1</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+              <div class="bg-white/95 rounded-xl p-2.5 border border-amber-100">
+                <p class="font-bold text-amber-800">01. Wide Shot</p>
+                <p class="text-[11px] text-slate-600">Establishes cluttered study space before work begins.</p>
+              </div>
+              <div class="bg-white/95 rounded-xl p-2.5 border border-amber-100">
+                <p class="font-bold text-magentaAccent">02. Shallow Focus</p>
+                <p class="text-[11px] text-slate-600">Phone in sharp focus; coursework blurred behind.</p>
+              </div>
+              <div class="bg-white/95 rounded-xl p-2.5 border border-amber-100">
+                <p class="font-bold text-indigoAccent">03. Laptop Focus</p>
+                <p class="text-[11px] text-slate-600">Subject puts phone down and begins typing.</p>
+              </div>
+              <div class="bg-white/95 rounded-xl p-2.5 border border-amber-100">
+                <p class="font-bold text-indigoAccent">04. Full Workflow</p>
+                <p class="text-[11px] text-slate-600">Wide shot of active laptop &amp; notebook study.</p>
+              </div>
+              <div class="bg-white/95 rounded-xl p-2.5 border border-amber-100">
+                <p class="font-bold text-emerald-700">05. Completion</p>
+                <p class="text-[11px] text-slate-600">Camera highlights submitted Canvas assignments.</p>
+              </div>
+            </div>
+          </div>
+        `,
+        involved: "Created a 7-slide visual storytelling presentation for COMM Tech Skills 2301.0W1 (\"Study, Don't Scroll!\", September 11, 2026) sequencing five intentional photographs—from an establishing wide shot of a cluttered desk, to a shallow-focus shot isolating a smartphone screen over out-of-focus coursework, through transitioning to laptop and notebook workflow, and ending on submitted Canvas assignments—paired with a Media Literacy Reflection.",
+        skills: "Visual storytelling and narrative sequencing, camera framing (wide establishing shots vs. selective shallow focus), visual semiotics and media literacy analysis, and slide layout design.",
+        learned: "Demonstrated how deliberate camera focus directs viewer attention to communicate meaning—specifically showing both what a subject is fixated on (social media scrolling) and what is being neglected (academic responsibilities)—and how visual progression tells a clear story without relying on heavy text.",
+        selected: "Highlights my practical visual communication and photography skills from COMM 2301, proving I can apply camera composition and media literacy principles to tell an engaging, relatable story about digital habits."
+      },
+      {
+        id: 4,
+        code: "Project 5",
+        context: "Olivia Brown | Black History Month Historical Research Deck",
+        title: "Fred Hampton — Life, Achievements & Historical Legacy Presentation",
+        tools: ["11-Slide Archival Deck", "9 Cited Sources", "Historical Research", "Editorial Slide Design", "Biographical Storytelling"],
+        visualPreviewHtml: `
+          <div class="rounded-2xl bg-stone-100 border border-stone-300 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-stone-800">Historical Research &amp; Archival Presentation Snapshot</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-stone-300 text-[11px] font-bold text-stone-800">11-Slide Archival Deck</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-stone-300 text-[11px] font-bold text-indigoAccent">9 Cited Sources</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-stone-300 text-[11px] font-bold text-magentaAccent">Historical Research</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="bg-white rounded-xl p-2.5 border border-stone-200">
+                <p class="font-bold text-inkPrimary">Youth Activism &amp; BPP</p>
+                <p class="text-[11px] text-slate-600">NAACP youth organizing and Illinois Chapter Deputy Chairman leadership.</p>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-stone-200">
+                <p class="font-bold text-inkPrimary">Rainbow Coalition &amp; Aid</p>
+                <p class="text-[11px] text-slate-600">Multiracial solidarity and the 1969 Free Breakfast Program for children.</p>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-stone-200">
+                <p class="font-bold text-inkPrimary">9-Source Bibliography</p>
+                <p class="text-[11px] text-slate-600">Grounded in NMAAHC, Britannica, History.com, and archival reporting.</p>
+              </div>
+            </div>
+          </div>
+        `,
+        involved: "Researched, designed, and compiled an 11-slide historical presentation examining the life, leadership, and legacy of Fred Hampton (1948–1969), Deputy Chairman of the Black Panther Party's Illinois Chapter. Covered his early youth activism with the NAACP, formation of Chicago's multiracial Rainbow Coalition, the 1969 Free Breakfast Program, his December 4, 1969 assassination, and a curated 9-source bibliography.",
+        skills: "Primary and secondary historical research, archival visual curation, cohesive scrapbook/editorial slide styling, persuasive biographical storytelling, and multi-source citation management.",
+        learned: "Learned how grassroots coalition-building, community service initiatives, and youth mobilization created lasting social reform, as well as how to balance emotionally resonant archival photography with concise, well-sourced historical context.",
+        selected: "Showcases my ability to conduct thorough multi-source research and present sensitive, impactful historical narratives with visual polish, clarity, and respect."
+      },
+      {
+        id: 5,
+        code: "Project 6",
+        context: "Co-authored by Olivia Brown & Taurean Scott | Collaborative STEM Deck",
+        title: "Wave Properties & Behaviors — Collaborative STEM Visual Deck",
+        tools: ["19-Slide STEM Deck", "Co-Authored", "Applied Physics", "Doppler Effect", "Quantitative Practice"],
+        visualPreviewHtml: `
+          <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Collaborative STEM Presentation Snapshot</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-emerald-200 text-[11px] font-bold text-emerald-800">19-Slide STEM Deck</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-emerald-200 text-[11px] font-bold text-indigoAccent">Co-Authored</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-emerald-200 text-[11px] font-bold text-magentaAccent">Applied Physics</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-100">
+                <p class="font-bold text-inkPrimary">4 Wave Behaviors</p>
+                <p class="text-[11px] text-slate-600">Reflection, refraction, diffraction, and interference.</p>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-100">
+                <p class="font-bold text-inkPrimary">Wave Classifications</p>
+                <p class="text-[11px] text-slate-600">Transverse vs. longitudinal &amp; EM vs. mechanical waves.</p>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-100">
+                <p class="font-bold text-inkPrimary">Doppler &amp; 5 Problems</p>
+                <p class="text-[11px] text-slate-600">Frequency, wavelength, period, and wave-speed practice.</p>
+              </div>
+            </div>
+          </div>
+        `,
+        involved: "Partnered with classmate Taurean Scott to build a 19-slide retro-illustrated educational presentation covering core wave physics—defining waves, comparing reflection, refraction, diffraction, and interference, contrasting transverse and longitudinal wave structures, distinguishing electromagnetic and mechanical waves, explaining the Doppler Effect, and integrating 5 quantitative practice problems on frequency, wavelength, period, and wave speed.",
+        skills: "Collaborative co-authoring, technical and scientific concept simplification, instructional slide structuring, visual diagram integration, and applied quantitative problem design.",
+        learned: "Reinforced how structured visual hierarchy and interactive knowledge-check questions help learners grasp abstract scientific principles and transition smoothly from conceptual definitions to step-by-step calculations.",
+        selected: "Demonstrates versatility across disciplines—showing that I can collaborate effectively to translate technical STEM concepts into clean, accessible visual communication materials alongside my media and psychology work."
+      },
+      {
+        id: 6,
+        code: "Project 7",
+        context: "Speech Communication (Ms. Esquivel) | North Garland High School | September 9, 2022",
+        title: "El Salvador's Culture — Intercultural Communication Research Paper",
+        tools: ["7-Page Research Paper", "Intercultural Analysis", "APA Citations (6 Sources)"],
+        visualPreviewHtml: `
+          <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigoAccent">Key Cultural Pillars &amp; Research Overview</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-indigo-200 text-[11px] font-bold text-indigoAccent">7-Page Research Paper</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-indigo-200 text-[11px] font-bold text-magentaAccent">Intercultural Analysis</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-indigo-200 text-[11px] font-bold text-slate-600">APA Citations (6 Sources)</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="bg-white rounded-xl p-2.5 border border-indigo-100">
+                <p class="font-bold text-inkPrimary">Family &amp; Gender Dynamics</p>
+                <p class="text-[11px] text-slate-600">Extended family unity, migration sacrifices, and evolving gender roles.</p>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-indigo-100">
+                <p class="font-bold text-inkPrimary">Shared Spanish Language</p>
+                <p class="text-[11px] text-slate-600">Linguistic connection, cultural preservation, and interpersonal communication.</p>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-indigo-100">
+                <p class="font-bold text-inkPrimary">Religion &amp; Core Values</p>
+                <p class="text-[11px] text-slate-600">Influence of Christianity on social norms, duty, and community bonds.</p>
+              </div>
+            </div>
+          </div>
+        `,
+        involved: "Authored a 7-page intercultural communication research paper for Speech Communication examining the core cultural elements of El Salvador—including extended family unity, migration patterns, traditional gender roles, the unifying role of the Spanish language, and the influence of Christianity on social values and daily norms—supported by six cited sources.",
+        skills: "Intercultural communication analysis, academic essay structuring, multi-source synthesis, persuasive and informative writing, and APA citation formatting.",
+        learned: "Writing this paper deepened my understanding of how language, family structure, and belief systems work together to preserve cultural identity across generations and borders, while highlighting how traditional norms evolve over time as women advocate for greater educational and workplace equality.",
+        selected: "Including this essay rounds out my seven-project portfolio by demonstrating strong written communication and cultural awareness alongside my multimedia, UX, and presentation work—qualities essential for connecting with diverse audiences in any communication role."
+      }
+    ];
+
+    let activeModalIndex = 0;
+    let uploadedHeadshotDataUrl = null;
+
+    // Navigation Controller
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.add('active');
+
+      // Update Header Active Page Indicator
+      const labelMap = {
+        home: 'HOME',
+        about: 'ABOUT ME',
+        portfolio: 'PORTFOLIO / PROJECTS',
+        resume: 'RÉSUMÉ',
+        contact: 'CONTACT'
+      };
+      const headerLabel = document.getElementById('header-active-label');
+      if (headerLabel) headerLabel.textContent = labelMap[pageId] || 'HOME';
+
+      // Update Desktop Nav States
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isMatch = btn.getAttribute('data-nav') === pageId;
+        if (isMatch) {
+          btn.className = 'nav-link px-2.5 py-1.5 rounded-lg transition-colors bg-indigo-50 text-indigoAccent';
+        } else {
+          btn.className = 'nav-link px-2.5 py-1.5 rounded-lg transition-colors text-slate-600 hover:text-indigoAccent';
+        }
+      });
+
+      // Update Mobile Nav States
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        const isMatch = btn.getAttribute('data-nav') === pageId;
+        if (isMatch) {
+          btn.className = 'mobile-nav-link w-full text-left block px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider bg-indigo-50 text-indigoAccent';
+        } else {
+          btn.className = 'mobile-nav-link w-full text-left block px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50';
+        }
+      });
+
+      // Close mobile menu if open
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (!mobileMenu.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      if (menu.classList.contains('hidden')) {
+        menu.classList.remove('hidden');
+        icon.classList.replace('fa-bars', 'fa-xmark');
+      } else {
+        menu.classList.add('hidden');
+        icon.classList.replace('fa-xmark', 'fa-bars');
+      }
+    }
+
+    // Headshot Upload & Sync Across Home + About Me Pages
+    function triggerHeadshotUpload() {
+      document.getElementById('headshot-file-input').click();
+    }
+
+    function handleHeadshotUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedHeadshotDataUrl = e.target.result;
+        renderHeadshots();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetHeadshot() {
+      uploadedHeadshotDataUrl = null;
+      document.getElementById('headshot-file-input').value = '';
+      renderHeadshots();
+    }
+
+    function renderHeadshots() {
+      const homeContainer = document.getElementById('home-headshot-container');
+      const aboutContainer = document.getElementById('about-headshot-container');
+      const resetBtn = document.getElementById('reset-headshot-btn');
+      const uploadLabel = document.getElementById('home-upload-btn-label');
+
+      if (uploadedHeadshotDataUrl) {
+        homeContainer.innerHTML = `
+          <img src="${uploadedHeadshotDataUrl}" alt="Olivia Brown Headshot" class="w-44 h-44 sm:w-48 sm:h-48 rounded-2xl object-cover border-2 border-white shadow-md" />
+          <p class="mt-3 font-heading font-bold text-base text-inkPrimary">Olivia Brown</p>
+          <p class="text-xs text-slate-600">Psychology &amp; Creative Arts &bull; COMM 2301</p>
+        `;
+        aboutContainer.innerHTML = `
+          <img src="${uploadedHeadshotDataUrl}" alt="Olivia Brown Portrait" class="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl object-cover border-2 border-white shadow-md" />
+        `;
+        resetBtn.classList.remove('hidden');
+        uploadLabel.textContent = 'Change Photo';
+      } else {
+        homeContainer.innerHTML = `
+          <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-2xl bg-white border border-indigo-200 shadow-inner flex flex-col items-center justify-center p-4 relative group">
+            <svg class="w-20 h-20 text-indigoAccent/80 mb-1" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="40" cy="28" r="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+              <path d="M16 66C16 53.8497 26.7452 44 40 44C53.2548 44 64 53.8497 64 66" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="font-heading font-extrabold text-xs tracking-widest text-indigoAccent uppercase">
+              [HEADSHOT HERE]
+            </span>
+          </div>
+          <p class="mt-3 font-heading font-bold text-base text-inkPrimary">Olivia Brown</p>
+          <p class="text-xs text-slate-600">Psychology &amp; Creative Arts &bull; COMM 2301</p>
+        `;
+        aboutContainer.innerHTML = `
+          <img src="${uploadedHeadshotDataUrl}" alt="Olivia Marie Brown Portrait" class="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl object-cover border-2 border-white shadow-md" />
+        `;
+        resetBtn.classList.remove('hidden');
+        uploadLabel.textContent = 'Change Photo';
+      } else {
+        homeContainer.innerHTML = `
+          <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-2xl bg-white border border-indigo-200 shadow-inner flex flex-col items-center justify-center p-4 relative group">
+            <svg class="w-20 h-20 text-indigoAccent/80 mb-1" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="40" cy="28" r="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+              <path d="M16 66C16 53.8497 26.7452 44 40 44C53.2548 44 64 53.8497 64 66" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="font-heading font-extrabold text-xs tracking-widest text-indigoAccent uppercase">
+              [HEADSHOT HERE]
+            </span>
+          </div>
+          <p class="mt-3 font-heading font-bold text-base text-inkPrimary">Olivia Brown</p>
+          <p class="text-xs text-slate-600">Digital Media &amp; Strategic Communication</p>
+        `;
+        aboutContainer.innerHTML = `
+          <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl bg-white border border-pink-200 shadow-sm flex flex-col items-center justify-center p-4">
+            <svg class="w-24 h-24 text-magentaAccent/80 mb-2" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="40" cy="28" r="14" fill="#FDF2F8" stroke="#DB2777" stroke-width="2.5"/>
+              <path d="M16 66C16 53.8497 26.7452 44 40 44C53.2548 44 64 53.8497 64 66" fill="#FDF2F8" stroke="#DB2777" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="font-heading font-extrabold text-sm tracking-widest text-magentaAccent uppercase">
+              [HEADSHOT]
+            </span>
+          </div>
+        `;
+        resetBtn.classList.add('hidden');
+        uploadLabel.textContent = 'Upload Headshot Photo';
+      }
+    }
+
+    // Toggle Projects 5-7 Row on Portfolio Page
+    function toggleMoreProjects() {
+      const grid = document.getElementById('more-projects-grid');
+      const btn = document.getElementById('toggle-p5-p7-btn');
+      if (grid.classList.contains('hidden')) {
+        grid.classList.remove('hidden');
+        grid.classList.add('grid');
+        btn.innerHTML = 'Hide Projects 5–7 <i class="fa-solid fa-chevron-up ml-1"></i>';
+      } else {
+        grid.classList.add('hidden');
+        grid.classList.remove('grid');
+        btn.innerHTML = 'Show Projects 5–7 <i class="fa-solid fa-chevron-down ml-1"></i>';
+      }
+    }
+
+    // Open & Print Résumé from About Me "Download Resume" Button
+    function openAndPrintResume() {
+      navigateTo('resume');
+      setTimeout(() => {
+        window.print();
+      }, 300);
+    }
+
+    // Case Study Modal Controller
+    function openProjectModal(projectId) {
+      const idx = portfolioProjects.findIndex(p => p.id === projectId);
+      if (idx === -1) return;
+      activeModalIndex = idx;
+      const p = portfolioProjects[idx];
+
+      document.getElementById('modal-badge').textContent = p.code;
+      document.getElementById('modal-context').textContent = p.context;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-tools').innerHTML = p.tools
+        .map(t => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${t}</span>`)
+        .join('');
+
+      const visualPreview = document.getElementById('modal-visual-preview');
+      if (p.visualPreviewHtml) {
+        visualPreview.innerHTML = p.visualPreviewHtml;
+        visualPreview.classList.remove('hidden');
+      } else {
+        visualPreview.innerHTML = '';
+        visualPreview.classList.add('hidden');
+      }
+
+      document.getElementById('modal-involved').textContent = p.involved;
+      document.getElementById('modal-skills').textContent = p.skills;
+      document.getElementById('modal-learned').textContent = p.learned;
+      document.getElementById('modal-selected').textContent = p.selected;
+
+      const total = portfolioProjects.length;
+      const prevNum = ((idx - 1 + total) % total) + 1;
+      const nextNum = ((idx + 1) % total) + 1;
+      document.getElementById('curr-p-num').textContent = idx + 1;
+      document.getElementById('prev-p-num').textContent = prevNum;
+      document.getElementById('next-p-num').textContent = nextNum;
+
+      document.getElementById('project-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function cycleModalProject(dir) {
+      const nextIdx = (activeModalIndex + dir + portfolioProjects.length) % portfolioProjects.length;
+      openProjectModal(portfolioProjects[nextIdx].id);
+    }
+
+    document.getElementById('project-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeProjectModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !document.getElementById('project-modal').classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    // Contact Form Validation
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('contact-name');
+      const returnInput = document.getElementById('contact-return');
+      const msgInput = document.getElementById('contact-message');
+
+      const errName = document.getElementById('error-name');
+      const errReturn = document.getElementById('error-return');
+      const errMsg = document.getElementById('error-message');
+
+      let valid = true;
+
+      if (!nameInput.value.trim()) {
+        errName.classList.remove('hidden');
+        valid = false;
+      } else {
+        errName.classList.add('hidden');
+      }
+
+      if (returnInput.value.trim().length < 5) {
+        errReturn.classList.remove('hidden');
+        valid = false;
+      } else {
+        errReturn.classList.add('hidden');
+      }
+
+      if (msgInput.value.trim().length < 8) {
+        errMsg.classList.remove('hidden');
+        valid = false;
+      } else {
+        errMsg.classList.add('hidden');
+      }
+
+      if (valid) {
+        const banner = document.getElementById('contact-success');
+        const bannerText = document.getElementById('contact-success-text');
+        bannerText.textContent = `Thank you, ${nameInput.value.trim()}! Your message has been sent, and Olivia will follow up at ${returnInput.value.trim()}.`;
+        banner.classList.remove('hidden');
+        this.reset();
+      }
+    });
+
+    // iFrame-Safe Copy Email Helper
+    function copyEmailAddress() {
+      const temp = document.createElement('input');
+      temp.value = 'oliviabrown41807@gmail.com';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+
+      const toast = document.getElementById('email-copied-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2500);
+    }
+
+    // Initialize Default Page
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
